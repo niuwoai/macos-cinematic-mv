@@ -1,0 +1,127 @@
+{
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "total_frames": 6840,
+  "audio_features_path": "/abs/path/to/work/audio_features.json",
+  "output_video_path": "/abs/path/to/work/mv_video_only.mp4",
+  "photos": {
+    "IMG_HERO_SUNSET": {
+      "path": "/abs/path/to/source/sunset_hero.png",
+      "mask_path": "/abs/path/to/work/masks/sunset_hero_mask.png",
+      "focal_x": 0.45,
+      "focal_y": 0.52
+    },
+    "IMG_PORTRAIT_01": {
+      "path": "/abs/path/to/source/portrait_01.jpg",
+      "mask_path": "/abs/path/to/work/masks/portrait_01_mask.png",
+      "focal_x": 0.485,
+      "focal_y": 0.42
+    },
+    "IMG_LANDSCAPE_01": {
+      "path": "/abs/path/to/source/landscape_01.jpg",
+      "mask_path": "/abs/path/to/work/masks/landscape_01_mask.png",
+      "focal_x": 0.72,
+      "focal_y": 0.36
+    }
+  },
+  "shots": [
+    {
+      "id": "s01_intro",
+      "photo": "IMG_HERO_SUNSET",
+      "start": 0.0,
+      "end": 7.6,
+      "style": "cinema",
+      "grade": "sunset_finale",
+      "trans": "crossfade",
+      "trans_dur": 0.1,
+      "z0": 1.02,
+      "z1": 1.12,
+      "px0": -0.02,
+      "py0": 0.02,
+      "px1": 0.02,
+      "py1": -0.01,
+      "parallax": 0.0,
+      "bg_blur": 10.0,
+      "card_label": null,
+      "card_tilt0": null,
+      "card_tilt1": null,
+      "focal_x_override": 0.45,
+      "focal_y_override": 0.52
+    },
+    {
+      "id": "s02_chorus_parallax",
+      "photo": "IMG_PORTRAIT_01",
+      "start": 6.6,
+      "end": 13.5,
+      "style": "parallax",
+      "grade": "golden_radiant",
+      "trans": "lightleak",
+      "trans_dur": 0.95,
+      "z0": 1.03,
+      "z1": 1.15,
+      "px0": -0.02,
+      "py0": 0.0,
+      "px1": 0.02,
+      "py1": 0.01,
+      "parallax": 0.045,
+      "bg_blur": 10.0,
+      "card_label": null,
+      "card_tilt0": null,
+      "card_tilt1": null,
+      "focal_x_override": null,
+      "focal_y_override": null
+    },
+    {
+      "id": "s03_solo_filmcard",
+      "photo": "IMG_LANDSCAPE_01",
+      "start": 12.6,
+      "end": 18.0,
+      "style": "filmcard",
+      "grade": "film_memory",
+      "trans": "zoomfade",
+      "trans_dur": 0.85,
+      "z0": 0.96,
+      "z1": 1.03,
+      "px0": -0.02,
+      "py0": 0.0,
+      "px1": 0.02,
+      "py1": 0.0,
+      "parallax": 0.0,
+      "bg_blur": 34.0,
+      "card_label": "2024 · 夏日拾光",
+      "card_tilt0": -1.5,
+      "card_tilt1": 1.2,
+      "focal_x_override": null,
+      "focal_y_override": null
+    }
+  ],
+  "lyrics": [
+    {
+      "start": 16.0,
+      "end": 20.0,
+      "text": "微风吹过那年盛夏",
+      "chorus": false
+    },
+    {
+      "start": 48.0,
+      "end": 55.5,
+      "text": "把最温柔的时光 写进旋律里",
+      "chorus": true
+    }
+  ],
+  "title_card": {
+    "start": 0.9,
+    "end": 6.5,
+    "title": "那年盛夏",
+    "subtitle": "成 长 拾 光  ·  珍 藏 影 集",
+    "cy_ratio": 0.73
+  },
+  "closing_card": {
+    "start": 223.4,
+    "end": 228.0,
+    "line1": "愿你永远被世界温柔以待",
+    "line2": "《那年盛夏》",
+    "cy_ratio": 0.71
+  }
+}

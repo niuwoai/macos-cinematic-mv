@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.pyc
+work/
+bin/
+dist/
+*.mp4
+*.mov
+*.m4a
+*.wav
+*.mp3
+*.jpg
+*.jpeg
+*.png
