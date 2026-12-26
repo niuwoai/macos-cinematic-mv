@@ -42,6 +42,10 @@ Build movie-grade, beat-synced, 2.5D parallax music videos on Apple Silicon macO
 12. **Zero editing-tool logos, video-platform watermarks, or TV channel badges**:
     - Never allow any third-party tool logo (`必剪`, `剪映`, `CapCut`, `快剪辑`, etc.), video-site watermark (`Bilibili`, `抖音`, `西瓜视频`, `1905`, `爱奇艺`, `腾讯视频`, `优酷`, etc.), or TV station corner bug to survive in any rendered frame.
     - Before rendering, inspect a **4-corner audit contact sheet** covering every source clip. Prefer clean/unwatermarked sources first; if a corner logo exists on an otherwise irreplaceable classic scene, cleanly crop it out via `trim_top` / `trim_bottom` / minimal edge zoom (or replace the clip) and re-verify in post-render QA.
+13. **Hard source resolution, bitrate & codec gate (`ffprobe` mandatory — NEVER ship blurry low-res MVs)**:
+    - **Reject low-res / low-bitrate clips before timeline build**: Always run `ffprobe` on every downloaded video clip. Prefer `>= 1080p` (`width >= 1920` or `height >= 1080`) with `>= 1.5 Mbps`; **hard-reject any clip with `height < 720` (e.g. 404p / 480p / 576p low-res) or heavily compressed live-action `< 500 kbps`**, and re-search/replace rather than letting blurry footage enter the timeline. Keep effective magnification `<= 1.35×`.
+    - **Check Apple Silicon codec compatibility (`av1` / `vp9`)**: On Apple M1/M2 where hardware AV1 decode is absent in `AVAssetReader`, pre-transcode any `av1`/`vp9` source clips to `H.264 High yuv420p` (`ffmpeg -c:v libx264 -crf 18 -pix_fmt yuv420p`) before rendering so no shot ever decodes as a black frame.
+    - **Full-resolution sharpness QA**: During Step 6 QA, always inspect at least 3 **100% native `1080×1920` spot-check frames** (not just downscaled overview grids) to verify crisp facial/texture detail and zero upscaling haze before delivery.
 
 ---
 

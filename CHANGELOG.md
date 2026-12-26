@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 - 2026-12-27
+
+- Added **Hard Source Resolution, Bitrate & Codec Gate (Rule #13)**: enforce `ffprobe` intake checks to hard-reject `< 720p` or `< 500 kbps` blurry sources (preferring `>= 1080p`, `>= 1.5 Mbps`, effective magnification `<= 1.35×`), pre-transcode `av1`/`vp9` clips to H.264 High on Apple M1/M2 to prevent silent black frames in `AVAssetReader`, and require 100% native `1080×1920` full-res key-frame sharpness QA before delivery.
+
 ## 1.2.0 - 2026-12-26
 
 - Added **Widescreen Movie Clarity Gate (Rule #10)**: before rendering widescreen movie footage into 9:16 vertical MVs, proactively confirm with the user whether to use the recommended **9:16 Cinema-Frame Centered** layout (avoiding 2.3×–4.0× digital upscaling blur).

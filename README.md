@@ -30,6 +30,8 @@ Instead of relying solely on CPU-bound FFmpeg filters, `macos-cinematic-mv` unlo
 - **Ultra-Sharp 9:16 Cinema-Frame Movie Mode & Clean Editorial Copy (v1.2.0)**
   - Dedicated `mv_cinema_frame_renderer.swift` preserves original widescreen movie framing and Blu-ray sharpness (`1080×560` centered cinema window + `CILanczosScaleTransform` + `CISharpenLuminance` + `CIUnsharpMask`, zero 3× upscaling blur, zero hazy bloom) — with mandatory user confirmation before cropping widescreen footage into 9:16.
   - Strict zero-meta-leakage & zero-logo rules: never print clip counts, editing/synthesis methods, or prompt requirements on screen, and audit all 4 corners to eliminate any tool (`必剪`/`剪映`/`CapCut`), video-platform, or TV channel watermarks.
+- **Hard Source Resolution, Bitrate & Codec Gate (v1.2.1)**
+  - Mandatory `ffprobe` intake gate rejects `< 720p` or `< 500 kbps` blurry sources (preferring `>= 1080p`, `>= 1.5 Mbps`, effective magnification `<= 1.35×`), automatically flags `av1`/`vp9` clips for H.264 pre-transcoding on M1/M2 Macs, and requires 100% native `1080×1920` key-frame sharpness QA before delivery.
 
 ## Requirements
 
