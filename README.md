@@ -27,6 +27,9 @@ Instead of relying solely on CPU-bound FFmpeg filters, `macos-cinematic-mv` unlo
   - Mandatory pre-render photo+mask contact sheet and post-render 40-frame full-timeline QA audit + non-black first/last frame luminance verification.
 - **Douyin / Short-Video Retention Architecture (v1.1.0)**
   - Built-in **2s bounce gate**, **5s retention payoff** (2–3 bold palette cuts under an unbroken vocal/music hook with `0.22s` snappy Frame-0 title), **15s immersion settle**, mid-roll pattern interrupts, and subtle outro comment CTA (`cta_line`).
+- **Ultra-Sharp 9:16 Cinema-Frame Movie Mode & Clean Editorial Copy (v1.2.0)**
+  - Dedicated `mv_cinema_frame_renderer.swift` preserves original widescreen movie framing and Blu-ray sharpness (`1080×560` centered cinema window + `CILanczosScaleTransform` + `CISharpenLuminance` + `CIUnsharpMask`, zero 3× upscaling blur, zero hazy bloom) — with mandatory user confirmation before cropping widescreen footage into 9:16.
+  - Strict zero-meta-leakage & zero-logo rules: never print clip counts, editing/synthesis methods, or prompt requirements on screen, and audit all 4 corners to eliminate any tool (`必剪`/`剪映`/`CapCut`), video-platform, or TV channel watermarks.
 
 ## Requirements
 
@@ -88,6 +91,7 @@ macos-cinematic-mv/
 │   ├── analyze_media.swift         # Accelerate vDSP beat tracker + Vision lyrics OCR
 │   ├── analyze_photos.swift        # Vision face framing + foreground depth masks
 │   ├── mv_renderer.swift           # Metal + CoreImage + CoreText + VideoToolbox GPU renderer
+│   ├── mv_cinema_frame_renderer.swift # Ultra-sharp 9:16 centered widescreen cinema-frame GPU renderer
 │   └── make_qa_sheets.py           # Pre-render mask grid & post-render 40-frame QA audit
 ├── examples/
 │   └── timeline_example.json       # Annotated storyboard timeline schema

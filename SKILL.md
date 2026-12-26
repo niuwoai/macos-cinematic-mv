@@ -30,6 +30,18 @@ Build movie-grade, beat-synced, 2.5D parallax music videos on Apple Silicon macO
    - **5.0s–15.0s (15s immersion settle)**: Transition via `lightleak` into a quieter, breathing scene so viewers shift from hook-attention into deep emotional immersion.
    - **Mid-roll (every 30–45s)**: Insert audiovisual pattern interrupts (palette/tempo/vocal shifts) to prevent mid-video drop-off.
    - **Outro (last 5s)**: Add a subtle, tasteful open-ended reflection prompt (`closing_card.cta_line`) over the non-black closing frame to boost comments and replays.
+10. **Widescreen movie clips in 9:16 vertical MVs — ALWAYS confirm layout with the user BEFORE rendering to prevent upscaling blur**:
+    - Cropping a `16:9` or `2.35:1` movie clip (especially after trimming ~14–16% burned-in bottom subtitles) and zooming it up to fill `1080×1920` forces a **2.3×–4.0× digital upscale**, making faces and textures noticeably soft/blurry (compounded further if `CIBloom` is enabled).
+    - **Mandatory Pre-Render Clarification**: Whenever a vertical `9:16` MV incorporates widescreen movie/video footage, proactively explain this trade-off and ask the user to choose *before* rendering:
+      - **(Recommended for maximum sharpness) 9:16 Widescreen Cinema-Frame Centered (`scripts/mv_cinema_frame_renderer.swift`)**: Displays the original widescreen film at full width (`1080×560` centered window) over a color-matched blurred ambient theater backdrop (`sigma=42`), scaled with **`CILanczosScaleTransform`** + **`CISharpenLuminance` + `CIUnsharpMask`** (and **NO `CIBloom`**). Native framing stays intact with Blu-ray-like clarity, while dedicated top/bottom negative-space zones hold the title, film plaque, and subtitles cleanly without colliding with faces.
+      - **Fullscreen 9:16 vertical crop**: Only use when the user explicitly prefers edge-to-edge vertical fill after being informed of the upscaling softness trade-off (or when using native 4K / vertical sources).
+11. **NEVER leak production mechanics, asset counts, or user prompt instructions onto on-screen text**:
+    - Follow every user requirement in execution (e.g., original movie audio, pure Chinese classics, 7 films, 22 photos, Douyin retention hooks, AI synthesis), but **NEVER write those meta-details into video titles, subtitles, film plaques, or closing cards**.
+    - **Forbidden examples on screen**: `"7 部华语影史经典原声混剪"`, `"原声混剪"`, `"带电影原声"`, `"22 张照片生成"`, `"抖音高留存版"`, `"4K 精修混剪"`.
+    - **Allowed on screen**: Strictly diegetic, poetic, and editorial copy only — song title, pure mood/theme subtitle (e.g. `"世事本无常"`), film title + year (`《霸王别姬》 1993`), authentic lyrics/dialogue quotes, or a quiet closing reflection question.
+12. **Zero editing-tool logos, video-platform watermarks, or TV channel badges**:
+    - Never allow any third-party tool logo (`必剪`, `剪映`, `CapCut`, `快剪辑`, etc.), video-site watermark (`Bilibili`, `抖音`, `西瓜视频`, `1905`, `爱奇艺`, `腾讯视频`, `优酷`, etc.), or TV station corner bug to survive in any rendered frame.
+    - Before rendering, inspect a **4-corner audit contact sheet** covering every source clip. Prefer clean/unwatermarked sources first; if a corner logo exists on an otherwise irreplaceable classic scene, cleanly crop it out via `trim_top` / `trim_bottom` / minimal edge zoom (or replace the clip) and re-verify in post-render QA.
 
 ---
 
@@ -48,6 +60,7 @@ All source scripts live inside this skill's `scripts/` folder:
   - 5 cohesive film grades: `warm_nostalgia`, `golden_radiant`, `film_memory`, `tender_mood`, `sunset_finale`.
   - 4 smooth transitions: `crossfade`, `lightleak`, `blurfade`, `zoomfade`.
   - Beat-reactive micro-breath on chorus peaks, Retina Chinese CoreText lyrics (`Songti SC` / `PingFang SC`), and title/closing cards (no baked-in progress bar, keeping the bottom frame clean for native web/mobile player controls).
+- [mv_cinema_frame_renderer.swift](./scripts/mv_cinema_frame_renderer.swift) — Ultra-sharp **9:16 Widescreen Cinema-Frame Centered** Metal GPU renderer built specifically for widescreen movie clips in vertical MVs: renders a full-width `1080×560` cinema window over a color-matched blurred theater backdrop using `CILanczosScaleTransform` + `CISharpenLuminance` + `CIUnsharpMask` (zero 3× digital zoom, zero `CIBloom`, zero baked-in progress bar), with dedicated upper film-title and lower subtitle zones.
 - [make_qa_sheets.py](./scripts/make_qa_sheets.py) — Generates EXIF-transposed previews, photo+mask verification grid, and post-render 40-frame QA overview + first/last frame luminance check.
 
 See [timeline_example.json](./examples/timeline_example.json) for the exact timeline schema and [storyboard_and_qa.md](./references/storyboard_and_qa.md) for pacing, color-grade, and troubleshooting guidelines.

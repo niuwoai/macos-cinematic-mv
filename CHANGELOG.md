@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 - 2026-12-26
+
+- Added **Widescreen Movie Clarity Gate (Rule #10)**: before rendering widescreen movie footage into 9:16 vertical MVs, proactively confirm with the user whether to use the recommended **9:16 Cinema-Frame Centered** layout (avoiding 2.3×–4.0× digital upscaling blur).
+- Added **`scripts/mv_cinema_frame_renderer.swift`**: ultra-sharp Metal GPU cinema-frame renderer (`1080×560` centered widescreen window over color-matched blurred ambient theater backdrop, `CILanczosScaleTransform` + `CISharpenLuminance` + `CIUnsharpMask`, zero `CIBloom`, zero baked-in progress bar).
+- Added **Zero Meta/Prompt Leakage on Screen (Rule #11)**: strictly forbid printing asset counts, synthesis/editing methods, or user prompt requirements (e.g., `"7 部...原声混剪"`, `"带原声"`, `"抖音高留存版"`) inside video frames; keep all on-screen text purely poetic and diegetic.
+- Added **Zero Tool/Platform/Channel Logo Gate (Rule #12)**: strictly avoid editing-tool watermarks (`必剪`, `剪映`, `CapCut`), video-platform watermarks, and TV channel corner bugs via mandatory 4-corner pre-render audits, clean source replacement, or exact `trim_top`/`trim_bottom`/edge crop.
+
 ## 1.1.0 - 2026-12-26
 
 - Added **Douyin / Short-Video Retention Architecture** (`2s` bounce gate, `5s` retention payoff, `15s` immersion settle, mid-roll pattern interrupts, and outro comment CTA) to `SKILL.md`, `references/storyboard_and_qa.md`, and README docs.

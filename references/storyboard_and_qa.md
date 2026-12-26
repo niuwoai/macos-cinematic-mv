@@ -33,6 +33,9 @@ When publishing to Douyin, WeChat Channels, TikTok, or Reels, cold-feed viewers 
 
 | Symptom | Root Cause | Fix |
 | --- | --- | --- |
+| Widescreen movie clips look soft/blurry in 9:16 vertical MV | Trimming bottom subtitles + vertical crop shrinks source patch to ~300–480px wide, forcing 2.3×–4.0× digital upscale (worsened by `CIBloom`) | Always confirm layout with the user upfront; use `mv_cinema_frame_renderer.swift` (`1080×560` centered widescreen window over blurred color-matched backdrop + `CILanczosScaleTransform` + `CISharpenLuminance` + `CIUnsharpMask`, NO `CIBloom`) |
+| Meta / prompt text leaks into video subtitles (e.g., `"7 部华语影史经典原声混剪"`, `"带原声"`) | Turning user requirements or asset counts into on-screen title subtitles | Follow requirements in execution only; keep all on-screen copy strictly poetic/diegetic (song title, mood line, film title + year, authentic quotes) |
+| Editing-tool logo (`必剪`/`剪映`) or platform/TV watermark peeks into corner | Source clip carries corner watermark or TV bug not fully cropped | Run a 4-corner audit contact sheet across every shot before rendering; replace with clean source or crop via `trim_top` / `trim_bottom` / minimal edge zoom and re-verify |
 | `swiftc: error opening /var/folders/.../ModuleCache` | Sandbox blocks default Clang/Swift module cache path | Pass `-module-cache-path /tmp/swift_mod_cache` (built into `build_tools.sh`) |
 | `Failed to create CVPixelBufferPool` / `Metal device unavailable` | Apple Vision / Metal / VideoToolbox IOSurface needs GPU access outside sandbox | Keep `swiftc`, `sox`, `ffmpeg`, `python` sandboxed; run only the compiled Vision/Metal binaries with `BypassSandbox: true` |
 | `sox WARN bass: clipped N samples` | Boosting EQ before headroom attenuation | Always put `gain -3` *before* `bass`/`treble` and `gain -n -1.5` *after* (built into `master_audio.sh`) |
