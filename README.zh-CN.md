@@ -20,7 +20,7 @@
   - **3 种镜头样式**：`parallax`（2.5D 景深视差）、`cinema`（平滑光学推拉摇）、`filmcard`（35mm 宝丽来胶片卡片悬浮于梦幻虚化背景，优雅解决 9:16 竖屏里的横图展示与间奏蒙太奇）。
   - **5 套电影感调色**：`warm_nostalgia`、`golden_radiant`、`film_memory`、`tender_mood`、`sunset_finale`。
   - **4 种自然转场**：`crossfade`、`lightleak`（暖金胶片漏光）、`blurfade`（光学散焦溶变）、`zoomfade`。
-  - 高清 Retina 中文字体渲染（宋体 / 苹方同步歌词、片头/片尾卡片、极简底部进度细线）。
+  - 高清 Retina 中文字体渲染（宋体 / 苹方同步歌词与片头/片尾卡片；不内置冗余进度条，避免与网络/移动端播放器自带进度条重叠）。
   - 实测在 Apple M2 上渲染 **3 分 48 秒 1080×1920 @ 30fps（6840 帧）** 16Mbps 高码率母版仅需 **约 90 秒**。
 - **SoX 零削波母带 + Pillow 全片视觉 QA 闭环**
   - 先降增益再微调 EQ 的零削波 SoX 处理 + 2.2s 平滑淡出 + FFmpeg `-14 LUFS / -1.5 dB` 响度标准化。

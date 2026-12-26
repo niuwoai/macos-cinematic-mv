@@ -855,17 +855,6 @@ func runRenderer(configPath: String) throws {
                 finalImg = placed.composited(over: finalImg).cropped(to: outRect)
             }
 
-            let progress = clamp(t / (Double(cfg.total_frames) / Double(cfg.fps)), 0.0, 1.0)
-            let barLeft = outW * 0.14
-            let barW = outW * 0.72
-            let barY = 74.0
-            let trackBg = CIImage(color: CIColor(red: 1, green: 0.96, blue: 0.90, alpha: 0.16))
-                .cropped(to: CGRect(x: barLeft, y: barY, width: barW, height: 2.0))
-            let trackFg = CIImage(color: CIColor(red: 0.99, green: 0.86, blue: 0.60, alpha: 0.62))
-                .cropped(to: CGRect(x: barLeft, y: barY, width: max(2.0, barW * progress), height: 2.5))
-            finalImg = trackBg.composited(over: finalImg).cropped(to: outRect)
-            finalImg = trackFg.composited(over: finalImg).cropped(to: outRect)
-
             while !writerInput.isReadyForMoreMediaData {
                 Thread.sleep(forTimeInterval: 0.002)
             }

@@ -21,8 +21,9 @@ Build movie-grade, beat-synced, 2.5D parallax music videos on Apple Silicon macO
 3. **Handle landscape photos gracefully in 9:16**: Never stretch or slap ugly black bars. Use either `filmcard` (floating 35mm instant print over dreamy blurred bokeh showing 100% of the landscape frame) or face-anchored `parallax`/`cinema` with conservative pan bounds.
 4. **First and last frames must NEVER be pure black**: Frame 0 opens directly on a hero visual (soft luminance lift from ~75% → 100%); final frame lingers on a gently dimmed hero image with closing typography (`mean_luma > 15`).
 5. **Typography must never collide with faces/silhouettes**: Place opening title & closing card cleanly in open sky/negative space; keep synchronized lyrics in the lower safe zone (`~76–86%` from top) over a whisper-soft bottom gradient scrim.
-6. **Zero-clipping smooth audio**: Always attenuate gain *before* SoX EQ (`gain -3` before `bass`/`treble`), apply a `2.0–2.2s` fade-out, then normalize with FFmpeg `loudnorm=I=-14:TP=-1.5`.
-7. **Mandatory visual QA pass**: Always inspect both the **photo + Vision mask contact sheet** before rendering AND a **40-frame full-timeline overview + hero full-res spot-check frames** after rendering. Fix any framing/text collisions and re-render (takes ~90s on M2 Metal).
+6. **Never bake a progress bar into the video**: Web and mobile video players already render their own playback progress bar. Do NOT draw any progress bar, scrubber hairline, or player chrome inside the MV frames—otherwise playback shows an ugly double progress bar.
+7. **Zero-clipping smooth audio**: Always attenuate gain *before* SoX EQ (`gain -3` before `bass`/`treble`), apply a `2.0–2.2s` fade-out, then normalize with FFmpeg `loudnorm=I=-14:TP=-1.5`.
+8. **Mandatory visual QA pass**: Always inspect both the **photo + Vision mask contact sheet** before rendering AND a **40-frame full-timeline overview + hero full-res spot-check frames** after rendering. Fix any framing/text collisions and re-render (takes ~90s on M2 Metal).
 
 ---
 
@@ -40,7 +41,7 @@ All source scripts live inside this skill's `scripts/` folder:
   - 3 shot styles: `parallax` (true 2.5D Vision foreground cutout over bokeh background with golden dust particles drifting *between* layers), `cinema` (sub-pixel float Ken Burns/pan), `filmcard` (floating 35mm instant print with editorial caption over bokeh backdrop).
   - 5 cohesive film grades: `warm_nostalgia`, `golden_radiant`, `film_memory`, `tender_mood`, `sunset_finale`.
   - 4 smooth transitions: `crossfade`, `lightleak`, `blurfade`, `zoomfade`.
-  - Beat-reactive micro-breath on chorus peaks, Retina Chinese CoreText lyrics (`Songti SC` / `PingFang SC`), title/closing cards, and minimalist progress hairline.
+  - Beat-reactive micro-breath on chorus peaks, Retina Chinese CoreText lyrics (`Songti SC` / `PingFang SC`), and title/closing cards (no baked-in progress bar, keeping the bottom frame clean for native web/mobile player controls).
 - [make_qa_sheets.py](./scripts/make_qa_sheets.py) — Generates EXIF-transposed previews, photo+mask verification grid, and post-render 40-frame QA overview + first/last frame luminance check.
 
 See [timeline_example.json](./examples/timeline_example.json) for the exact timeline schema and [storyboard_and_qa.md](./references/storyboard_and_qa.md) for pacing, color-grade, and troubleshooting guidelines.

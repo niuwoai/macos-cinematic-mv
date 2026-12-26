@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 - 2026-12-26
+
+- Removed the baked-in bottom progress bar hairline from `scripts/mv_renderer.swift` so playback does not show duplicate progress bars alongside native web/mobile video player controls.
+- Added an explicit editorial rule in `SKILL.md` prohibiting baked-in progress bars or player chrome, and updated `README.md` / `README.zh-CN.md`.
+
 ## 1.0.0 - 2026-12-24
 
 - Initial public release of `macos-cinematic-mv`.

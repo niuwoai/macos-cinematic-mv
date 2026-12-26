@@ -20,7 +20,7 @@ Instead of relying solely on CPU-bound FFmpeg filters, `macos-cinematic-mv` unlo
   - **3 shot styles**: `parallax` (2.5D depth), `cinema` (smooth optical pan/zoom), and `filmcard` (floating 35mm instant print with editorial caption over blurred bokeh—ideal for horizontal photos in 9:16 and instrumental solos).
   - **5 cohesive film color grades**: `warm_nostalgia`, `golden_radiant`, `film_memory`, `tender_mood`, `sunset_finale`.
   - **4 smooth transitions**: `crossfade`, `lightleak` (warm anamorphic flare), `blurfade` (optical lens defocus), `zoomfade`.
-  - Retina anti-aliased Chinese/English CoreText lyrics, title/closing cards, and minimalist progress hairline.
+  - Retina anti-aliased Chinese/English CoreText lyrics and title/closing cards (no baked-in progress bar, avoiding duplicate progress bars in web and mobile players).
   - Renders a full **3m48s 1080×1920 @ 30fps (6,840 frames)** 16 Mbps H.264 master in **~90 seconds** on Apple M2.
 - **SoX + FFmpeg Audio Mastering & Pillow Visual QA**
   - Zero-clipping SoX EQ & smooth cosine fade-out + `-14 LUFS / -1.5 dB TP` loudness normalization.
