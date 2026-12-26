@@ -1,9 +1,9 @@
 # Changelog
 
-## 1.0.1 - 2026-12-26
+## 1.1.0 - 2026-12-26
 
-- Removed the baked-in bottom progress bar hairline from `scripts/mv_renderer.swift` so playback does not show duplicate progress bars alongside native web/mobile video player controls.
-- Added an explicit editorial rule in `SKILL.md` prohibiting baked-in progress bars or player chrome, and updated `README.md` / `README.zh-CN.md`.
+- Added **Douyin / Short-Video Retention Architecture** (`2s` bounce gate, `5s` retention payoff, `15s` immersion settle, mid-roll pattern interrupts, and outro comment CTA) to `SKILL.md`, `references/storyboard_and_qa.md`, and README docs.
+- Upgraded `mv_renderer.swift` with configurable `title_card.fade_in_sec` (enabling snappy `0.22s` Frame-0 hooks) and optional `closing_card.cta_line` for subtle comment-engagement prompts.
 
 ## 1.0.0 - 2026-12-24
 

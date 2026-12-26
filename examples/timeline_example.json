@@ -111,17 +111,19 @@
     }
   ],
   "title_card": {
-    "start": 0.9,
-    "end": 6.5,
+    "start": 0.0,
+    "end": 5.3,
     "title": "那年盛夏",
     "subtitle": "成 长 拾 光  ·  珍 藏 影 集",
-    "cy_ratio": 0.73
+    "cy_ratio": 0.73,
+    "fade_in_sec": 0.22
   },
   "closing_card": {
     "start": 223.4,
     "end": 228.0,
     "line1": "愿你永远被世界温柔以待",
     "line2": "《那年盛夏》",
+    "cta_line": "哪一帧画面，曾击中过你？",
     "cy_ratio": 0.71
   }
 }

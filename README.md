@@ -25,6 +25,8 @@ Instead of relying solely on CPU-bound FFmpeg filters, `macos-cinematic-mv` unlo
 - **SoX + FFmpeg Audio Mastering & Pillow Visual QA**
   - Zero-clipping SoX EQ & smooth cosine fade-out + `-14 LUFS / -1.5 dB TP` loudness normalization.
   - Mandatory pre-render photo+mask contact sheet and post-render 40-frame full-timeline QA audit + non-black first/last frame luminance verification.
+- **Douyin / Short-Video Retention Architecture (v1.1.0)**
+  - Built-in **2s bounce gate**, **5s retention payoff** (2–3 bold palette cuts under an unbroken vocal/music hook with `0.22s` snappy Frame-0 title), **15s immersion settle**, mid-roll pattern interrupts, and subtle outro comment CTA (`cta_line`).
 
 ## Requirements
 

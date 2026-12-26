@@ -1,5 +1,17 @@
 # Storyboard, Pacing & Troubleshooting Reference
 
+## 0. Douyin / Short-Video Retention Architecture (2s / 5s / 15s Gates)
+
+When publishing to Douyin, WeChat Channels, TikTok, or Reels, cold-feed viewers decide within **1.2–2.0 seconds** whether to swipe. Pair cinema aesthetics with high-retention pacing:
+
+| Checkpoint | Algorithm Focus | Production Rule |
+| --- | --- | --- |
+| **0.0s – 2.0s** | 2s bounce rate (`2秒跳失率`) | Start on Frame 0 with high-motion / iconic-color imagery (never black fade-in or slow silent hold). Fire an iconic vocal/musical hook within `0.15s` and show the hook title within `0.25s` (`title_card.fade_in_sec: 0.22`). |
+| **2.0s – 5.0s** | 5s retention (`5秒完播率`) | Cut across **2–3 bold color palettes** (`~1.6–2.0s` each) under one unbroken voice/music hook (`audio_group`) whose emotional punchline lands cleanly at `4.5s–8.0s`. |
+| **5.0s – 15.0s** | 15s immersion | After the hook payoff, transition (`lightleak`) into a calmer, breathing shot so viewers relax into the story. |
+| **30s / 75s / 135s** | Mid-roll drop-off prevention | Schedule an audiovisual pattern interrupt every ~30–45s (distinct color grade, music shift, or resonant vocal line). |
+| **Final 5s** | Completion & comments | Hold a non-black hero frame with a subtle open-ended question (`closing_card.cta_line`, e.g., `"哪一帧画面曾击中过你？"`) to spark comments without breaking elegance. |
+
 ## 1. 3-Act Emotional Arc Template (3–4 min Song)
 
 | Act | Song Section | Shot Length | Recommended Style | Color Grade | Transitions |

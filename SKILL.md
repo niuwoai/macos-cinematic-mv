@@ -24,6 +24,12 @@ Build movie-grade, beat-synced, 2.5D parallax music videos on Apple Silicon macO
 6. **Never bake a progress bar into the video**: Web and mobile video players already render their own playback progress bar. Do NOT draw any progress bar, scrubber hairline, or player chrome inside the MV frames—otherwise playback shows an ugly double progress bar.
 7. **Zero-clipping smooth audio**: Always attenuate gain *before* SoX EQ (`gain -3` before `bass`/`treble`), apply a `2.0–2.2s` fade-out, then normalize with FFmpeg `loudnorm=I=-14:TP=-1.5`.
 8. **Mandatory visual QA pass**: Always inspect both the **photo + Vision mask contact sheet** before rendering AND a **40-frame full-timeline overview + hero full-res spot-check frames** after rendering. Fix any framing/text collisions and re-render (takes ~90s on M2 Metal).
+9. **Short-video / Douyin retention gates (2s / 5s / 15s / Mid-roll / Comment CTA)**: When targeting Douyin, Channels, Reels, or TikTok feeds, NEVER open on a slow silent static shot:
+   - **0.0s–2.0s (2s bounce gate)**: Open directly on high-motion / iconic-color visual impact + an immediate audio/vocal hook within `0.15s` + snappy `0.2s–0.3s` hook title (`title_card.fade_in_sec: 0.22`).
+   - **2.0s–5.0s (5s retention gate)**: Deliver **2–3 bold color-palette cuts** inside the first 5 seconds while an unbroken iconic vocal/lyric hook (`audio_group`) lands its emotional punchline around `4.5s–8.0s`.
+   - **5.0s–15.0s (15s immersion settle)**: Transition via `lightleak` into a quieter, breathing scene so viewers shift from hook-attention into deep emotional immersion.
+   - **Mid-roll (every 30–45s)**: Insert audiovisual pattern interrupts (palette/tempo/vocal shifts) to prevent mid-video drop-off.
+   - **Outro (last 5s)**: Add a subtle, tasteful open-ended reflection prompt (`closing_card.cta_line`) over the non-black closing frame to boost comments and replays.
 
 ---
 

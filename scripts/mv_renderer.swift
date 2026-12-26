@@ -51,6 +51,7 @@ struct TitleCardConfig: Codable {
     let title: String
     let subtitle: String
     let cy_ratio: Double?
+    let fade_in_sec: Double?
 }
 
 struct ClosingCardConfig: Codable {
@@ -58,6 +59,7 @@ struct ClosingCardConfig: Codable {
     let end: Double
     let line1: String
     let line2: String
+    let cta_line: String?
     let cy_ratio: Double?
 }
 
@@ -271,7 +273,7 @@ func renderTitleCard(title: String, subtitle: String, cyRatio: Double, width: In
     }
 }
 
-func renderClosingCard(line1: String, line2: String, cyRatio: Double, width: Int, height: Int) -> CIImage {
+func renderClosingCard(line1: String, line2: String, ctaLine: String?, cyRatio: Double, width: Int, height: Int) -> CIImage {
     return createRGBAImage(width: width, height: height) { ctx in
         // Translucent warm-dark veil (never pure black—keeps hero background glowing!)
         ctx.setFillColor(NSColor(calibratedRed: 0.04, green: 0.03, blue: 0.05, alpha: 0.44).cgColor)
@@ -279,6 +281,7 @@ func renderClosingCard(line1: String, line2: String, cyRatio: Double, width: Int
 
         let f1 = makeFont(preferred: ["STSongti-SC-Regular", "Songti SC", "STSong"], size: 50)
         let f2 = makeFont(preferred: ["PingFangSC-Light", "STHeitiSC-Light", "HiraginoSansGB-W3"], size: 28)
+        let fCta = makeFont(preferred: ["STSongti-SC-Regular", "Songti SC", "PingFangSC-Light"], size: 26)
         let ivory = NSColor(calibratedRed: 1.0, green: 0.97, blue: 0.91, alpha: 0.98)
         let gold = NSColor(calibratedRed: 0.96, green: 0.84, blue: 0.60, alpha: 0.88)
 
@@ -291,6 +294,10 @@ func renderClosingCard(line1: String, line2: String, cyRatio: Double, width: Int
         ctx.restoreGState()
 
         drawCenteredText(ctx: ctx, text: line2, font: f2, color: gold, kern: 5.5, centerX: CGFloat(width)/2, baselineY: cy - 86, shadowBlur: 16, shadowAlpha: 0.75)
+
+        if let cta = ctaLine, !cta.isEmpty {
+            drawCenteredText(ctx: ctx, text: cta, font: fCta, color: NSColor(calibratedRed: 1.0, green: 0.95, blue: 0.84, alpha: 0.88), kern: 4.0, centerX: CGFloat(width)/2, baselineY: 230, shadowBlur: 16, shadowAlpha: 0.82)
+        }
     }
 }
 
@@ -624,6 +631,7 @@ func runRenderer(configPath: String) throws {
     let closingImg = renderClosingCard(
         line1: cfg.closing_card.line1,
         line2: cfg.closing_card.line2,
+        ctaLine: cfg.closing_card.cta_line,
         cyRatio: cfg.closing_card.cy_ratio ?? 0.71,
         width: W, height: H
     )
@@ -830,11 +838,11 @@ func runRenderer(configPath: String) throws {
             finalImg = scrimImg.composited(over: finalImg).cropped(to: outRect)
 
             if t >= cfg.title_card.start && t <= cfg.title_card.end {
-                let fadeIn = easeOutCubic((t - cfg.title_card.start) / 1.1)
-                let fadeOut = easeOutCubic((cfg.title_card.end - t) / 1.2)
-                let alpha = min(fadeIn, fadeOut)
-                let dy = (1.0 - fadeIn) * 16.0
-                let placed = alphaMultiply(titleImg.transformed(by: CGAffineTransform(translationX: 0, y: CGFloat(-dy))), alpha: alpha)
+                let finDur = max(0.05, cfg.title_card.fade_in_sec ?? 0.28)
+                let fadeIn = easeOutCubic((t - cfg.title_card.start) / finDur)
+                let fadeOut = easeOutCubic((cfg.title_card.end - t) / 0.85)
+                let dy = (1.0 - fadeIn) * 12.0
+                let placed = alphaMultiply(titleImg.transformed(by: CGAffineTransform(translationX: 0, y: CGFloat(-dy))), alpha: min(fadeIn, fadeOut))
                 finalImg = placed.composited(over: finalImg).cropped(to: outRect)
             }
 
