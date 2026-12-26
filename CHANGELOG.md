@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2 - 2026-12-27
+
+- Added **Douyin / Platform-Music Dialogue-Only Track Rule (Rule #14)**: when targeting Douyin / TikTok where the official song will be attached in-app, omit baked-in song BGM and mix only clean, smoothly faded original movie dialogue clips over silence, preserving exact song-duration sync so platform music and classic dialogue interweave naturally.
+
 ## 1.2.1 - 2026-12-27
 
 - Added **Hard Source Resolution, Bitrate & Codec Gate (Rule #13)**: enforce `ffprobe` intake checks to hard-reject `< 720p` or `< 500 kbps` blurry sources (preferring `>= 1080p`, `>= 1.5 Mbps`, effective magnification `<= 1.35×`), pre-transcode `av1`/`vp9` clips to H.264 High on Apple M1/M2 to prevent silent black frames in `AVAssetReader`, and require 100% native `1080×1920` full-res key-frame sharpness QA before delivery.

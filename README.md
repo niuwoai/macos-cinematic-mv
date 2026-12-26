@@ -32,6 +32,8 @@ Instead of relying solely on CPU-bound FFmpeg filters, `macos-cinematic-mv` unlo
   - Strict zero-meta-leakage & zero-logo rules: never print clip counts, editing/synthesis methods, or prompt requirements on screen, and audit all 4 corners to eliminate any tool (`必剪`/`剪映`/`CapCut`), video-platform, or TV channel watermarks.
 - **Hard Source Resolution, Bitrate & Codec Gate (v1.2.1)**
   - Mandatory `ffprobe` intake gate rejects `< 720p` or `< 500 kbps` blurry sources (preferring `>= 1080p`, `>= 1.5 Mbps`, effective magnification `<= 1.35×`), automatically flags `av1`/`vp9` clips for H.264 pre-transcoding on M1/M2 Macs, and requires 100% native `1080×1920` key-frame sharpness QA before delivery.
+- **Douyin Native-Music Dialogue-Only Track Mode (v1.2.2)**
+  - For Douyin / TikTok uploads where the official song is added inside the app, exports a **no-BGM, dialogue-only audio track** (clean silence + smoothly faded iconic original movie dialogue clips aligned to exact visual timestamps), letting platform music and original cinema lines interweave naturally.
 
 ## Requirements
 
